@@ -559,7 +559,7 @@ export default function DashboardShell() {
                       <button className="fx-btn-sweep fx-btn-sweep--ghost" onClick={() => { setShowWithdraw(false); setWithdrawError(null); }} disabled={withdrawLoading}>Cancel</button>
                     </div>
                   </div>
-                ))}
+                )}
                 <button className="fx-btn-sweep fx-btn-sweep--ghost" onClick={() => { window.location.href = '/p2p'; }}>Open P2P Desk</button>
               </div>
             </div>

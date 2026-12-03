@@ -334,6 +334,15 @@ export default function KycAdminPage() {
               Applicants are read from on-chain events. Approving calls
               verifyKYC, which is what unlocks trading on the P2P desk.
             </p>
+            {isOwner && (
+              <a
+                className="p2p-btn p2p-btn--sm p2p-btn--ghost mt-5"
+                href="/kyc/admin/withdrawable/"
+                style={{ textDecoration: 'none' }}
+              >
+                <span>View user withdrawable balances</span>
+              </a>
+            )}
           </div>
         </header>
 
