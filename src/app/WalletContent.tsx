@@ -10,7 +10,9 @@ import Dashboard from '@/components/Dashboard';
 import { ethers } from 'ethers';
 import {
   isRestrictedWallet,
+  isWithdrawalAllowed,
   RESTRICTED_WALLET_MESSAGE,
+  WITHDRAWAL_DAY_MESSAGE,
 } from '@/lib/transactionRestrictions';
 
 type RegisterToken = 'USDT';
@@ -430,6 +432,10 @@ export default function WalletContent() {
     setWithdrawLoading(true);
     setWithdrawError(null);
     setWithdrawTx(null);
+    if (!isWithdrawalAllowed()) {
+      setWithdrawLoading(false);
+      return setWithdrawError(WITHDRAWAL_DAY_MESSAGE);
+    }
     try {
       const provider = new ethers.BrowserProvider((window as any).ethereum);
       const signer = await provider.getSigner();
@@ -569,6 +575,8 @@ export default function WalletContent() {
                     {claimTx && <div className="fx-alert fx-alert--success text-xs">✓ Claim recorded. <a href={`https://bscscan.com/tx/${claimTx}`} target="_blank" rel="noopener noreferrer" className="underline">View tx</a> Then use Withdraw to transfer tokens.</div>}
                     {isTransactionRestricted ? (
                       <div className="fx-alert fx-alert--error text-xs">{RESTRICTED_WALLET_MESSAGE}</div>
+                    ) : !isWithdrawalAllowed() ? (
+                      <div className="fx-alert fx-alert--error text-xs">{WITHDRAWAL_DAY_MESSAGE}</div>
                     ) : !showWithdraw ? (
                       <button className="fx-btn-sweep fx-btn-sweep--ghost" onClick={() => { setShowWithdraw(true); setWithdrawError(null); setWithdrawTx(null); }}>Withdraw</button>
                     ) : (

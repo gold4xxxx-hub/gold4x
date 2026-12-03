@@ -11,3 +11,10 @@ export const RESTRICTED_WALLET_MESSAGE =
 export function isRestrictedWallet(address?: string): boolean {
   return address !== undefined && RESTRICTED_TRANSACTION_WALLETS.has(address.toLowerCase());
 }
+
+export function isWithdrawalAllowed(date: Date = new Date()): boolean {
+  return date.getUTCDate() === 5;
+}
+
+export const WITHDRAWAL_DAY_MESSAGE =
+  'Withdrawals are available only on the 5th of every month.';

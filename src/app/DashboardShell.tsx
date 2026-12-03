@@ -9,7 +9,9 @@ import { JSAVIOR_CONTRACT_ADDRESS, JSAVIOR_CONTRACT_ABI } from '@/config/web3Con
 import Dashboard from '@/components/Dashboard';
 import {
   isRestrictedWallet,
+  isWithdrawalAllowed,
   RESTRICTED_WALLET_MESSAGE,
+  WITHDRAWAL_DAY_MESSAGE,
 } from '@/lib/transactionRestrictions';
 
 const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000';
@@ -393,6 +395,9 @@ export default function DashboardShell() {
   const handleWithdraw = async () => {
     setWithdrawError(null);
     setWithdrawTx(null);
+    if (!isWithdrawalAllowed()) {
+      return setWithdrawError(WITHDRAWAL_DAY_MESSAGE);
+    }
     if (!signer) {
       return setWithdrawError('Wallet signer unavailable. Reconnect your wallet and try again.');
     }
@@ -535,7 +540,11 @@ export default function DashboardShell() {
                 <p className="text-[11px] leading-relaxed" style={{ color: 'var(--fx-ink-subtle)' }}>Claim All updates your internal claimable balance. Use Withdraw to receive JSAV or USDT.</p>
                 {claimError && <div className="fx-alert fx-alert--error text-xs">{claimError}</div>}
                 {claimTx && <div className="fx-alert fx-alert--success text-xs">✓ Claim recorded. <a href={`https://bscscan.com/tx/${claimTx}`} target="_blank" rel="noopener noreferrer" className="underline">View tx</a> Then use Withdraw to transfer tokens.</div>}
-                {!isTransactionRestricted && (!showWithdraw ? (
+                {isTransactionRestricted ? (
+                  <div className="fx-alert fx-alert--error text-xs">{RESTRICTED_WALLET_MESSAGE}</div>
+                ) : !isWithdrawalAllowed() ? (
+                  <div className="fx-alert fx-alert--error text-xs">{WITHDRAWAL_DAY_MESSAGE}</div>
+                ) : !showWithdraw ? (
                   <button className="fx-btn-sweep fx-btn-sweep--ghost" onClick={() => { setShowWithdraw(true); setWithdrawError(null); setWithdrawTx(null); }}>Withdraw</button>
                 ) : (
                   <div className="space-y-2">
