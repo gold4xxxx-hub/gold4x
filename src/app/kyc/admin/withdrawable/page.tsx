@@ -229,7 +229,7 @@ export default function WithdrawableBalancesPage() {
                       ? loading
                         ? 'Loading…'
                         : '—'
-                      : `${formatTokenAmount(totalClaimable, decimals)} JSAV`}
+                      : `${formatTokenAmount(totalClaimable, decimals)} USDT`}
                   </div>
                 </div>
                 <div className="p2p-tile">
@@ -271,7 +271,7 @@ export default function WithdrawableBalancesPage() {
                     <thead>
                       <tr>
                         <th>Wallet</th>
-                        <th>Claimable (JSAV)</th>
+                        <th>Withdrawable (USDT)</th>
                       </tr>
                     </thead>
                     <tbody>
